@@ -1,0 +1,44 @@
+# Datos de ejecución y casos reales
+asher_data/
+bin/exiftool*
+!bin/.gitkeep
+
+# Evidencia y artefactos generados
+evidence_samples/*
+!evidence_samples/README.md
+!evidence_samples/demo/
+!evidence_samples/demo/**
+*.log
+reports/
+Informe_Asher_*
+asher_selftest.json
+
+# Binario de distribución (publicar en GitHub Releases)
+Asher.exe
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Editores y sistema
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Artefactos de la demo documentada
+!docs/demo/reporte/
+!docs/demo/reporte/**

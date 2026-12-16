@@ -1,0 +1,3 @@
+# Coloque aquí exiftool.exe o una distribución portable de ExifTool.
+# Asher también busca el ejecutable en la raíz del proyecto, en el PATH
+# del sistema y en la ruta manual configurada desde la interfaz.

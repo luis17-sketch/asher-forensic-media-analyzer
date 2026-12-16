@@ -1,0 +1,334 @@
+{
+  "caso": {
+    "numero": "DEMO-2026-001",
+    "nombre": "Demostración forense de imágenes con GPS",
+    "investigador": "Equipo de auditoría Asher",
+    "fecha_analisis": "2026-12-15 01:05:00",
+    "tipo_evidencia": "Imágenes Digitales y Archivos Multimedia",
+    "directorio_de_datos": "temporal (ASHER_DATA_DIR); no se usó asher_data del proyecto"
+  },
+  "ejecucion": {
+    "inicio": "2026-12-15T01:10:34",
+    "resultado": "ok",
+    "pasos": [
+      "caso_creado",
+      "evidencia_cargada",
+      "linea_base",
+      "integridad_verificada",
+      "analisis_tecnico",
+      "hallazgos",
+      "informe"
+    ]
+  },
+  "evidencia": [
+    {
+      "archivo": "km_saeule_althornbach_2.jpg",
+      "bytes": 574093,
+      "tipo": "image",
+      "magic_bytes": "JPEG",
+      "coincide_extension": true,
+      "ruta": "evidence_samples/demo/km_saeule_althornbach_2.jpg"
+    },
+    {
+      "archivo": "km_saeule_niederhausen_1.jpg",
+      "bytes": 598818,
+      "tipo": "image",
+      "magic_bytes": "JPEG",
+      "coincide_extension": true,
+      "ruta": "evidence_samples/demo/km_saeule_niederhausen_1.jpg"
+    },
+    {
+      "archivo": "km_saeule_althornbach_2_copia_exacta.jpg",
+      "bytes": 574093,
+      "tipo": "image",
+      "magic_bytes": "JPEG",
+      "coincide_extension": true,
+      "ruta": "evidence_samples/demo/km_saeule_althornbach_2_copia_exacta.jpg"
+    },
+    {
+      "archivo": "km_saeule_althornbach_2_datos_anexados.jpg",
+      "bytes": 574145,
+      "tipo": "image",
+      "magic_bytes": "JPEG",
+      "coincide_extension": true,
+      "ruta": "evidence_samples/demo/km_saeule_althornbach_2_datos_anexados.jpg"
+    }
+  ],
+  "integridad": {
+    "tras_linea_base": {
+      "total": "4",
+      "baselined": "4",
+      "verified": "0",
+      "intact": "0",
+      "altered": "0"
+    },
+    "tras_reverificacion": {
+      "total": "4",
+      "baselined": "4",
+      "verified": "4",
+      "intact": "4",
+      "altered": "0"
+    },
+    "banner_linea_base": "Línea base registrada en 4/4 archivo(s); falta reverificar.",
+    "banner_reverificacion": "ÚLTIMA REVERIFICACIÓN: TODA LA EVIDENCIA ESTÁ ÍNTEGRA"
+  },
+  "hallazgos": [
+    {
+      "id": 1,
+      "severity": "CRÍTICA",
+      "code": "GPS-0001",
+      "category": "Geolocalización",
+      "title": "Coordenadas GPS expuestas en los metadatos",
+      "evidence_name": "km_saeule_althornbach_2.jpg"
+    },
+    {
+      "id": 2,
+      "severity": "CRÍTICA",
+      "code": "GPS-0003",
+      "category": "Geolocalización",
+      "title": "Coordenadas GPS expuestas en los metadatos",
+      "evidence_name": "km_saeule_althornbach_2_copia_exacta.jpg"
+    },
+    {
+      "id": 3,
+      "severity": "CRÍTICA",
+      "code": "EOF-0004",
+      "category": "Estructura binaria",
+      "title": "Datos anexados después del marcador de fin de archivo",
+      "evidence_name": "km_saeule_althornbach_2_datos_anexados.jpg"
+    },
+    {
+      "id": 4,
+      "severity": "CRÍTICA",
+      "code": "GPS-0004",
+      "category": "Geolocalización",
+      "title": "Coordenadas GPS expuestas en los metadatos",
+      "evidence_name": "km_saeule_althornbach_2_datos_anexados.jpg"
+    },
+    {
+      "id": 5,
+      "severity": "CRÍTICA",
+      "code": "GPS-0002",
+      "category": "Geolocalización",
+      "title": "Coordenadas GPS expuestas en los metadatos",
+      "evidence_name": "km_saeule_niederhausen_1.jpg"
+    },
+    {
+      "id": 6,
+      "severity": "INFO",
+      "code": "DUP-E-01",
+      "category": "Duplicados",
+      "title": "Duplicado exacto detectado en el lote",
+      "evidence_name": ""
+    },
+    {
+      "id": 7,
+      "severity": "INFO",
+      "code": "DUP-V-01",
+      "category": "Duplicados",
+      "title": "Duplicado visual o redimensionado detectado",
+      "evidence_name": ""
+    }
+  ],
+  "resumen_hallazgos": {
+    "total": "7",
+    "critical": "5",
+    "high": "0",
+    "affected": "4",
+    "gps": "4"
+  },
+  "duplicados": {
+    "exact_groups": 1,
+    "visual_groups": 1
+  },
+  "puntos_gps": 4,
+  "informe": {
+    "report_id": "ASHER-DEMO-2026-001-20261215-011112",
+    "html": "docs/demo/reporte/Informe_Asher_DEMO-2026-001_20261215-011112.html",
+    "pdf": "docs/demo/reporte/Informe_Asher_DEMO-2026-001_20261215-011112.pdf",
+    "manifiesto": "docs/demo/reporte/Informe_Asher_DEMO-2026-001_20261215-011112_manifest.json",
+    "html_bytes": 1703161,
+    "pdf_bytes": 930694,
+    "html_sha256": "2608954653F35918419F17027E2693072DA369C91C9BCECAE6DFB806891FBECF",
+    "pdf_sha256": "5A5F73A1A80BC3A0FBA7C869784E7AAA0DABA897D8D59C0F3734E89918309AC6",
+    "paginas_pdf": 27,
+    "motor_pdf": "xhtml2pdf",
+    "secciones": [
+      "1. Información general del caso",
+      "2. Información de la evidencia",
+      "3. Validación de integridad",
+      "4. Metodología utilizada",
+      "5. Herramientas empleadas",
+      "6. Resultados del análisis",
+      "7. Hallazgos relevantes",
+      "8. Evidencia gráfica",
+      "9. Conclusiones técnicas",
+      "10. Anexos"
+    ],
+    "conteos": {
+      "evidence": 4,
+      "analyses": 4,
+      "findings": 7,
+      "integrity": 4,
+      "visual_items": 4
+    },
+    "herramientas": {
+      "Asher Forensic Media Analyzer": "1.0.0",
+      "Python": "3.14.10",
+      "Sistema operativo": "Windows 11 (AMD64)",
+      "SQLite": "3.50.4",
+      "OpenCV": "5.1.0",
+      "NumPy": "2.5.5",
+      "Pillow": "13.0.0",
+      "ImageHash": "4.3.2",
+      "Matplotlib": "3.11.2",
+      "Folium": "1.0.0",
+      "Jinja2": "3.1.6",
+      "xhtml2pdf": "0.2.29",
+      "ReportLab": "5.1.3",
+      "ExifTool": "13.65 (carpeta ./bin)"
+    }
+  },
+  "capturas": [
+    {
+      "path": "docs/demo/capturas/01_etapa1_caso.png",
+      "bytes": 62936,
+      "sha256": "7ACC642BC65B7E822903DD830052435368B7DC94B9052DBDD67113D91F42C6A9",
+      "size": [
+        1300,
+        739
+      ]
+    },
+    {
+      "path": "docs/demo/capturas/02_etapa2_evidencia.png",
+      "bytes": 75676,
+      "sha256": "E96FA1E773795AB939CD0BF8D7D592C013659CDD9EBCBC1DF86C180625252F45",
+      "size": [
+        1300,
+        739
+      ]
+    },
+    {
+      "path": "docs/demo/capturas/03_etapa3_linea_base.png",
+      "bytes": 68339,
+      "sha256": "02C25A71BA162A90DBF0E44C9CC61A4ADC2F8B6A8D9E6A5F4915976EB3FA1820",
+      "size": [
+        1300,
+        739
+      ]
+    },
+    {
+      "path": "docs/demo/capturas/04_etapa3_integridad_verificada.png",
+      "bytes": 68825,
+      "sha256": "40DBA496F9C5207C415EF61BDC644D64D7D0F96B82045BCF953978147B96CC40",
+      "size": [
+        1300,
+        739
+      ]
+    },
+    {
+      "path": "docs/demo/capturas/05_etapa4_metadatos.png",
+      "bytes": 74309,
+      "sha256": "B8D1FB6CD9A6D20F5263DAFA829F21DEFDF9BEAA0A6A588928658A3620516341",
+      "size": [
+        1300,
+        739
+      ]
+    },
+    {
+      "path": "docs/demo/capturas/06_etapa4_comparacion_visual.png",
+      "bytes": 130212,
+      "sha256": "146041B8AEB6A66F1476760DD6DA8045DEBA9FB5C4451B7E36DABEE22A3AA3AA",
+      "size": [
+        1300,
+        739
+      ]
+    },
+    {
+      "path": "docs/demo/capturas/07_etapa5_hallazgos.png",
+      "bytes": 81379,
+      "sha256": "125CD8D4CBA25776F08D95851A94F9BA4ED4CE56F5E0556C0CB9FFEA79E6137D",
+      "size": [
+        1300,
+        739
+      ]
+    },
+    {
+      "path": "docs/demo/capturas/08_etapa5_duplicados.png",
+      "bytes": 92073,
+      "sha256": "2882781090449E239331D49ED47C9667BB2E2D42D1C07DD6732FE951263309C8",
+      "size": [
+        1300,
+        739
+      ]
+    },
+    {
+      "path": "docs/demo/capturas/09_etapa5_conclusiones.png",
+      "bytes": 84281,
+      "sha256": "10A05779D975BF08141E6F0B17F31C6097A1B64550FF470E33F819E8F5E7C596",
+      "size": [
+        1300,
+        739
+      ]
+    },
+    {
+      "path": "docs/demo/capturas/10_etapa6_informe.png",
+      "bytes": 72586,
+      "sha256": "A4E60AA40C10C429B7D93824D36D7DB380C7DDD3846E7FC84FE04EC9A35B6BCC",
+      "size": [
+        1300,
+        739
+      ]
+    },
+    {
+      "path": "docs/demo/capturas/11_mapa_gps.png",
+      "bytes": 2402856,
+      "sha256": "36316E7412B4D931E94F79B8435379865B8FA22E1992EC8F4C50A569D6670C69",
+      "size": [
+        1400,
+        1000
+      ]
+    },
+    {
+      "path": "docs/demo/capturas/12_informe_html.png",
+      "bytes": 211971,
+      "sha256": "9A8B9F271B980180B823545CCC91E27EC17873F68287D6FBD817A9258795E61C",
+      "size": [
+        1400,
+        2400
+      ]
+    }
+  ],
+  "fuente_wikimedia": {
+    "path": "docs/demo/fuentes/wikimedia_commons_althornbach.png",
+    "bytes": 604395,
+    "sha256": "9B0050DB9C1B41FA4CB63178E3178EF52E20BAD47B2232BDE236DF7BF95118D9",
+    "size": [
+      1400,
+      1100
+    ]
+  },
+  "reporte_de_demostracion": "docs/CONFIGURACION_Y_DEMOSTRACION.md",
+  "fuentes_y_licencias": "evidence_samples/demo/SOURCES.md",
+  "portada_informe": {
+    "path": "docs/demo/capturas/12_informe_html_portada.png",
+    "bytes": 86830,
+    "sha256": "24D6C38A9CDF04DCAB3D9893CACA0023CBEA171E5F00B6E536A9FF06432717D2",
+    "size": [
+      1400,
+      1300
+    ]
+  },
+  "documento": {
+    "markdown": "docs/CONFIGURACION_Y_DEMOSTRACION.md",
+    "md_bytes": 37069,
+    "md_sha256": "4BF546891D638FA2B0312A94F07B1A2D72BFF0C3FAA23752635407DCE726E9CD",
+    "html": "docs/CONFIGURACION_Y_DEMOSTRACION.html",
+    "html_bytes": 5368667,
+    "html_sha256": "0DE61D8AC8890271D657F0D4D2E98C95E3BF0AA66B53EAE8BE270C0AB31B402B",
+    "pdf": "docs/CONFIGURACION_Y_DEMOSTRACION.pdf",
+    "pdf_bytes": 3952778,
+    "pdf_sha256": "1AB74E87153D81139D0A10ECF1BF2BFE48242D8A4442CADA582A7FD229807A0F",
+    "paginas_pdf": 28
+  }
+}

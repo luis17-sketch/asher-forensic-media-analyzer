@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Si utilizas Asher Forensic Media Analyzer en trabajos académicos o técnicos, por favor cítalo con los metadatos siguientes."
+title: "Asher Forensic Media Analyzer"
+version: "1.0.0"
+date-released: "2026-12-15"
+license: "MIT"
+type: software
+authors:
+  - name: "Proyecto Asher"
+repository-code: "https://github.com/luis17-sketch/asher-forensic-media-analyzer"
+url: "https://youtu.be/rHnKKEi1FK4"
+abstract: >-
+  Aplicación de escritorio en Python para análisis forense no destructivo de
+  imágenes digitales y archivos multimedia, con línea base criptográfica
+  MD5/SHA-1/SHA-256, integración ExifTool, detección ELA/pHash/EOF, mapa GPS
+  e informes periciales HTML/PDF verificables.
+keywords:
+  - digital-forensics
+  - multimedia-forensics
+  - exiftool
+  - error-level-analysis
+  - perceptual-hashing
+  - python

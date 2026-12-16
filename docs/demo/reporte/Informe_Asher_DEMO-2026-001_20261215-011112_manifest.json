@@ -1,0 +1,56 @@
+{
+  "report_id": "ASHER-DEMO-2026-001-20261215-011112",
+  "case_id": 1,
+  "case_number": "DEMO-2026-001",
+  "case_name": "Demostración forense de imágenes con GPS",
+  "investigator": "Equipo de auditoría Asher",
+  "generated_at": "2026-12-15T01:11:28-05:00",
+  "application": "Asher Forensic Media Analyzer",
+  "version": "1.0.0",
+  "html_path": "C:\\utp\\forense\\EXAMEN\\Asher_completo\\Asher\\docs\\demo\\reporte\\Informe_Asher_DEMO-2026-001_20261215-011112.html",
+  "pdf_path": "C:\\utp\\forense\\EXAMEN\\Asher_completo\\Asher\\docs\\demo\\reporte\\Informe_Asher_DEMO-2026-001_20261215-011112.pdf",
+  "map_path": "C:\\utp\\forense\\EXAMEN\\Asher_completo\\Asher\\docs\\demo\\reporte\\mapa_gps_interactivo.html",
+  "files": {
+    "html_sha256": "2608954653f35918419f17027e2693072da369c91c9bcecae6dfb806891fbecf",
+    "pdf_sha256": "5a5f73a1a80bc3a0fba7c869784e7aaa0daba897d8d59c0f3734e89918309ac6",
+    "html_size": 1703161,
+    "pdf_size": 930694
+  },
+  "sections": [
+    "1. Información general del caso",
+    "2. Información de la evidencia",
+    "3. Validación de integridad",
+    "4. Metodología utilizada",
+    "5. Herramientas empleadas",
+    "6. Resultados del análisis",
+    "7. Hallazgos relevantes",
+    "8. Evidencia gráfica",
+    "9. Conclusiones técnicas",
+    "10. Anexos"
+  ],
+  "counts": {
+    "evidence": 4,
+    "analyses": 4,
+    "findings": 7,
+    "integrity": 4,
+    "visual_items": 4
+  },
+  "tool_versions": {
+    "Asher Forensic Media Analyzer": "1.0.0",
+    "Python": "3.14.10",
+    "Sistema operativo": "Windows 11 (AMD64)",
+    "SQLite": "3.50.4",
+    "OpenCV": "5.1.0",
+    "NumPy": "2.5.5",
+    "Pillow": "13.0.0",
+    "ImageHash": "4.3.2",
+    "Matplotlib": "3.11.2",
+    "Folium": "1.0.0",
+    "Jinja2": "3.1.6",
+    "xhtml2pdf": "0.2.29",
+    "ReportLab": "5.1.3",
+    "ExifTool": "13.65 (carpeta ./bin)"
+  },
+  "pdf_engine": "xhtml2pdf",
+  "pdf_errors": []
+}
