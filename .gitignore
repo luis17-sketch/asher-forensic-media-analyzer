@@ -9,7 +9,7 @@ evidence_samples/*
 !evidence_samples/demo/
 !evidence_samples/demo/**
 *.log
-reports/
+/reports/
 Informe_Asher_*
 asher_selftest.json
 

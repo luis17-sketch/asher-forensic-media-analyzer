@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Asher Forensic Media Analyzer">
+<meta name="description" content="Informe pericial forense digital generado por Asher">
+<title>Informe Asher · Caso {{ case.case_number }}</title>
+<style>
+@page {
+    size: A4;
+    margin: 22mm 14mm 19mm 14mm;
+    @top-left {
+        content: "ASHER · FORENSIC MEDIA ANALYZER";
+        font-family: Helvetica, Arial, sans-serif;
+        font-size: 7pt;
+        color: #64748b;
+        letter-spacing: 0.8pt;
+    }
+    @top-right {
+        content: "Informe pericial";
+        font-family: Helvetica, Arial, sans-serif;
+        font-size: 7pt;
+        color: #64748b;
+    }
+    @bottom-left {
+        content: "Documento generado por Asher";
+        font-family: Helvetica, Arial, sans-serif;
+        font-size: 7pt;
+        color: #64748b;
+    }
+    @bottom-right {
+        content: "Página " counter(page) " de " counter(pages);
+        font-family: Helvetica, Arial, sans-serif;
+        font-size: 7pt;
+        color: #64748b;
+    }
+}
+
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 9.3pt;
+    line-height: 1.42;
+    color: #1e293b;
+    background: #ffffff;
+}
+@media screen {
+    body { background: #e2e8f0; }
+    .paper {
+        width: 100%;
+        max-width: 1180px;
+        margin: 26px auto;
+        padding: 42px 52px 58px 52px;
+        background: #ffffff;
+        box-shadow: 0 18px 50px rgba(15, 23, 42, 0.18);
+    }
+    .screen-footer { display: block; }
+}
+.screen-footer { display: none; }
+
+a { color: #0369a1; text-decoration: none; }
+p { margin: 0 0 6px 0; }
+strong { color: #0f172a; }
+h1, h2, h3, h4 { margin: 0; color: #0f172a; }
+h2.section {
+    font-size: 15pt;
+    line-height: 1.2;
+    margin: 20px 0 10px 0;
+    padding: 0 0 5px 0;
+    border-bottom: 2px solid #0ea5e9;
+    page-break-after: avoid;
+}
+h3 {
+    font-size: 10.5pt;
+    margin: 12px 0 6px 0;
+    page-break-after: avoid;
+}
+h4 {
+    font-size: 9.2pt;
+    margin: 9px 0 4px 0;
+    color: #334155;
+    page-break-after: avoid;
+}
+.new-page { page-break-before: always; }
+.small { font-size: 8pt; color: #475569; line-height: 1.4; }
+.tiny { font-size: 7pt; color: #64748b; }
+.mono { font-family: "Courier New", monospace; }
+.center { text-align: center; }
+.right { text-align: right; }
+.muted { color: #64748b; }
+.accent { color: #0284c7; }
+
+/* Portada */
+.cover {
+    page-break-after: always;
+    text-align: center;
+    padding-top: 30mm;
+}
+.cover .mark {
+    width: 78px;
+    height: 78px;
+    line-height: 78px;
+    margin: 0 auto 12px auto;
+    background: #0f172a;
+    color: #22d3ee;
+    font-size: 44pt;
+    font-weight: bold;
+    text-align: center;
+}
+.cover .brand {
+    font-size: 38pt;
+    letter-spacing: 7px;
+    font-weight: bold;
+    color: #0f172a;
+    line-height: 1.05;
+}
+.cover .subbrand {
+    font-size: 10pt;
+    letter-spacing: 3px;
+    color: #0284c7;
+    margin-top: 4px;
+    margin-bottom: 22px;
+}
+.cover .doc-type {
+    font-size: 16pt;
+    font-weight: bold;
+    color: #0f172a;
+    margin-bottom: 2px;
+}
+.cover .doc-subtype {
+    font-size: 10pt;
+    color: #475569;
+    margin-bottom: 24px;
+}
+
+table.cover-table {
+    width: 78%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    font-size: 9pt;
+    text-align: left;
+}
+table.cover-table td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 9px;
+    vertical-align: top;
+}
+table.cover-table td.label {
+    width: 34%;
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: bold;
+}
+.cover .confidential {
+    margin-top: 24mm;
+    font-size: 7.5pt;
+    letter-spacing: 1.2px;
+    color: #64748b;
+}
+.cover .cover-rule {
+    width: 46%;
+    height: 3px;
+    margin: 14px auto 20px auto;
+    background: #0ea5e9;
+}
+
+/* Tablas */
+table.data {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 12px 0;
+    font-size: 7.8pt;
+    line-height: 1.3;
+}
+table.data th {
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: left;
+    padding: 5px 6px;
+    border: 1px solid #0f172a;
+    font-size: 7.5pt;
+}
+table.data td {
+    border: 1px solid #cbd5e1;
+    padding: 4.5px 6px;
+    vertical-align: top;
+}
+table.data tr.alt td { background: #f8fafc; }
+table.data td.k { width: 28%; background: #f1f5f9; font-weight: bold; color: #0f172a; }
+table.data .hash { font-family: "Courier New", monospace; font-size: 6.4pt; line-height: 1.25; word-break: break-all; }
+table.data .nowrap { white-space: nowrap; }
+
+.kpi-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 6px;
+    margin: 6px 0 14px 0;
+}
+.kpi-table td {
+    width: 25%;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 9px 8px;
+    text-align: center;
+    vertical-align: middle;
+}
+.kpi-table .number {
+    display: block;
+    font-size: 20pt;
+    font-weight: bold;
+    color: #0f172a;
+    line-height: 1.1;
+}
+.kpi-table .label {
+    display: block;
+    font-size: 7pt;
+    color: #64748b;
+    letter-spacing: 0.3px;
+    margin-top: 2px;
+}
+.kpi-table .critical .number { color: #e11d48; }
+.kpi-table .high .number { color: #ea580c; }
+.kpi-table .medium .number { color: #d97706; }
+.kpi-table .info .number { color: #0284c7; }
+
+.badge {
+    display: inline-block;
+    padding: 2px 7px;
+    color: #ffffff;
+    font-size: 7pt;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+    background: #64748b;
+}
+.badge-critical { background: #e11d48; }
+.badge-high { background: #ea580c; }
+.badge-medium { background: #d97706; }
+.badge-info { background: #0284c7; }
+.status-ok { color: #15803d; font-weight: bold; }
+.status-bad { color: #be123c; font-weight: bold; }
+.status-warn { color: #b45309; font-weight: bold; }
+.status-neutral { color: #475569; font-weight: bold; }
+
+.finding {
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #0ea5e9;
+    padding: 8px 10px;
+    margin: 0 0 8px 0;
+    page-break-inside: avoid;
+    background: #ffffff;
+}
+.finding .finding-head {
+    font-size: 9pt;
+    margin-bottom: 4px;
+}
+.finding .code {
+    font-family: "Courier New", monospace;
+    font-size: 7pt;
+    color: #64748b;
+    margin-right: 6px;
+}
+.finding .title { font-weight: bold; color: #0f172a; }
+.finding p { margin: 3px 0; font-size: 8.2pt; }
+.finding .field-label { font-weight: bold; color: #334155; }
+.finding .detail {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 6px 8px;
+    margin-top: 5px;
+    font-size: 7.4pt;
+    white-space: pre-line;
+    line-height: 1.38;
+    word-break: break-word;
+}
+.finding .recommendation {
+    margin-top: 5px;
+    font-size: 7.8pt;
+    color: #334155;
+}
+
+.chart-block {
+    margin: 8px 0 16px 0;
+    page-break-inside: avoid;
+    text-align: center;
+}
+.chart-block img { max-width: 100%; }
+.chart-caption { font-size: 7pt; color: #64748b; margin-top: 3px; }
+
+.visual-block {
+    border: 1px solid #e2e8f0;
+    margin: 0 0 14px 0;
+    padding: 9px 10px;
+    page-break-inside: avoid;
+}
+.visual-block h3 { margin-top: 0; font-size: 9.5pt; }
+table.visual-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 4px;
+}
+table.visual-table td {
+    width: 33.33%;
+    text-align: center;
+    vertical-align: top;
+    padding: 4px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+table.visual-table img { max-width: 100%; }
+.visual-label {
+    font-size: 7pt;
+    color: #475569;
+    font-weight: bold;
+    margin-top: 3px;
+    letter-spacing: 0.3px;
+}
+.visual-meta {
+    font-size: 7.4pt;
+    color: #475569;
+    margin-top: 6px;
+    line-height: 1.35;
+}
+.finding-list { font-size: 7.4pt; color: #334155; margin-top: 4px; }
+
+.callout {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-left: 4px solid #0ea5e9;
+    padding: 8px 10px;
+    margin: 8px 0;
+    font-size: 8pt;
+}
+.warning {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-left: 4px solid #f97316;
+    padding: 8px 10px;
+    margin: 8px 0;
+    font-size: 8pt;
+}
+.success {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid #16a34a;
+    padding: 8px 10px;
+    margin: 8px 0;
+    font-size: 8pt;
+}
+
+.map-frame {
+    width: 100%;
+    height: 420px;
+    border: 1px solid #cbd5e1;
+    margin: 8px 0 6px 0;
+}
+.annex {
+    margin-bottom: 18px;
+}
+.annex h3 {
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+}
+.annex h4 { margin-top: 10px; }
+table.raw td { font-size: 6.5pt; }
+table.raw td.key { font-family: "Courier New", monospace; color: #075985; }
+
+ul.clean, ol.clean { margin: 4px 0 8px 18px; padding: 0; }
+ul.clean li, ol.clean li { margin-bottom: 4px; }
+ul.clean li { list-style: square; }
+.method-step {
+    margin: 0 0 8px 0;
+    page-break-inside: avoid;
+}
+.method-step .method-title { font-weight: bold; color: #0f172a; font-size: 9pt; }
+.method-step .method-text { font-size: 8.2pt; color: #334155; }
+
+.control-table { font-size: 7.6pt; }
+.control-table td { padding: 4px 6px; }
+
+.toc-table { width: 100%; border-collapse: collapse; font-size: 8.2pt; margin-top: 6px; }
+.toc-table td { padding: 3px 0; border-bottom: 1px dotted #cbd5e1; }
+.toc-table td.num { width: 8%; color: #0284c7; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="paper">
+
+<!-- ============================ PORTADA ============================ -->
+<div class="cover">
+    <div class="mark">A</div>
+    <div class="brand">ASHER</div>
+    <div class="subbrand">FORENSIC MEDIA ANALYZER</div>
+    <div class="cover-rule"></div>
+    <div class="doc-type">INFORME PERICIAL FORENSE DIGITAL</div>
+    <div class="doc-subtype">Análisis de imágenes digitales y archivos multimedia</div>
+
+    <table class="cover-table">
+        <tr><td class="label">Número de caso</td><td>{{ case.case_number }}</td></tr>
+        <tr><td class="label">Nombre del caso</td><td>{{ case.case_name }}</td></tr>
+        <tr><td class="label">Investigador responsable</td><td>{{ case.investigator }}</td></tr>
+        <tr><td class="label">Fecha de análisis</td><td>{{ case.analysis_date }}</td></tr>
+        <tr><td class="label">Tipo de evidencia</td><td>{{ case.evidence_type }}</td></tr>
+        <tr><td class="label">ID del informe</td><td class="mono">{{ report.id }}</td></tr>
+        <tr><td class="label">Generado</td><td>{{ report.generated_display }}</td></tr>
+        <tr><td class="label">Archivos analizados</td><td>{{ stats.evidence_count }} ({{ stats.analyzed_count }} con análisis técnico)</td></tr>
+    </table>
+
+    <div class="confidential">DOCUMENTO CONFIDENCIAL · CADENA DE CUSTODIA · USO PERICIAL</div>
+</div>
+
+<!-- ============================ 1 ============================ -->
+<h2 class="section">1. Información general del caso</h2>
+<table class="data">
+    <tr><td class="k">Número de caso</td><td>{{ case.case_number }}</td></tr>
+    <tr><td class="k">Nombre del caso</td><td>{{ case.case_name }}</td></tr>
+    <tr><td class="k">Investigador responsable</td><td>{{ case.investigator }}</td></tr>
+    <tr><td class="k">Fecha de análisis</td><td>{{ case.analysis_date }}</td></tr>
+    <tr><td class="k">Tipo de evidencia</td><td>{{ case.evidence_type }}</td></tr>
+    <tr><td class="k">Descripción del caso</td><td style="white-space: pre-line;">{{ case.description or 'Sin descripción registrada.' }}</td></tr>
+    <tr><td class="k">Observaciones</td><td style="white-space: pre-line;">{{ case.observations or 'Sin observaciones registradas.' }}</td></tr>
+    <tr><td class="k">Fecha de registro</td><td>{{ case.created_at }}</td></tr>
+    <tr><td class="k">ID del informe</td><td class="mono">{{ report.id }}</td></tr>
+    <tr><td class="k">Fecha de emisión</td><td>{{ report.generated_display }}</td></tr>
+</table>
+
+<h3>Resumen ejecutivo</h3>
+<div class="callout">
+    El caso contiene <strong>{{ stats.evidence_count }}</strong> archivo(s) de evidencia:
+    <strong>{{ stats.image_count }}</strong> imagen(es) y <strong>{{ stats.video_count }}</strong> video(s),
+    con un tamaño total de <strong>{{ stats.total_size_human }}</strong>.
+    Se analizaron <strong>{{ stats.analyzed_count }}</strong> archivo(s), se registraron
+    <strong>{{ stats.integrity_total }}</strong> línea(s) base de integridad y se generaron
+    <strong>{{ stats.findings_total }}</strong> hallazgo(s).
+    El nivel de riesgo técnico determinado es <strong>{{ stats.risk_level }}</strong>.
+</div>
+{% if notes %}
+<div class="callout">
+    <strong>Notas del lote:</strong>
+    <ul class="clean">
+        {% for note in notes %}<li>{{ note }}</li>{% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<h3>Índice del informe</h3>
+<table class="toc-table">
+    <tr><td class="num">1</td><td>Información general del caso</td></tr>
+    <tr><td class="num">2</td><td>Información de la evidencia</td></tr>
+    <tr><td class="num">3</td><td>Validación de integridad</td></tr>
+    <tr><td class="num">4</td><td>Metodología utilizada</td></tr>
+    <tr><td class="num">5</td><td>Herramientas empleadas</td></tr>
+    <tr><td class="num">6</td><td>Resultados del análisis</td></tr>
+    <tr><td class="num">7</td><td>Hallazgos relevantes</td></tr>
+    <tr><td class="num">8</td><td>Evidencia gráfica</td></tr>
+    <tr><td class="num">9</td><td>Conclusiones técnicas</td></tr>
+    <tr><td class="num">10</td><td>Anexos</td></tr>
+</table>
+
+<!-- ============================ 2 ============================ -->
+<h2 class="section new-page">2. Información de la evidencia</h2>
+<p class="small">
+    Se registraron {{ evidence|length }} archivo(s). Las fechas corresponden a los metadatos del sistema de archivos
+    (creación, modificación y acceso). La validación de firma compara los Magic Bytes reales contra la extensión
+    declarada para detectar archivos renombrados o camuflados.
+</p>
+
+<table class="data">
+    <thead>
+        <tr>
+            <th style="width: 4%;">#</th>
+            <th style="width: 20%;">Archivo</th>
+            <th style="width: 8%;">Tamaño</th>
+            <th style="width: 13%;">Tipo declarado</th>
+            <th style="width: 15%;">Tipo real (Magic Bytes)</th>
+            <th style="width: 10%;">Firma</th>
+            <th style="width: 10%;">Creado</th>
+            <th style="width: 10%;">Modificado</th>
+            <th style="width: 10%;">Accedido</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in evidence %}
+        <tr{% if loop.index is even %} class="alt"{% endif %}>
+            <td>{{ loop.index }}</td>
+            <td><strong>{{ item.file_name }}</strong><br><span class="tiny mono">{{ item.file_path }}</span></td>
+            <td class="nowrap">{{ item.size_human }}<br><span class="tiny">{{ item.size_bytes }} bytes</span></td>
+            <td>{{ item.declared_type }}</td>
+            <td>{{ item.magic_type }}</td>
+            <td>{% if item.magic_match %}<span class="status-ok">COINCIDE</span>{% else %}<span class="status-bad">NO COINCIDE</span>{% endif %}</td>
+            <td class="tiny">{{ item.created_display }}</td>
+            <td class="tiny">{{ item.modified_display }}</td>
+            <td class="tiny">{{ item.accessed_display }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p class="tiny">
+    Semántica de creación registrada por archivo: {% for item in evidence %}{{ item.file_name }} = {{ item.creation_semantics }}{% if not loop.last %}; {% endif %}{% endfor %}.
+</p>
+
+<!-- ============================ 3 ============================ -->
+<h2 class="section new-page">3. Validación de integridad</h2>
+<p>
+    La línea base de integridad se calculó antes del procesamiento forense y se conserva de forma inmutable.
+    La reverificación final compara el estado actual del archivo contra esa línea base. Se muestran MD5,
+    SHA-1 y SHA-256; SHA-256 es el algoritmo de referencia.
+</p>
+
+<table class="kpi-table">
+    <tr>
+        <td><span class="number">{{ integrity_summary.total }}</span><span class="label">LÍNEAS BASE</span></td>
+        <td><span class="number">{{ integrity_summary.intact }}</span><span class="label">ÍNTEGROS</span></td>
+        <td class="critical"><span class="number">{{ integrity_summary.altered }}</span><span class="label">ALTERADOS</span></td>
+        <td><span class="number">{{ integrity_summary.unverified }}</span><span class="label">SIN VERIFICAR</span></td>
+    </tr>
+</table>
+
+<table class="data">
+    <thead>
+        <tr>
+            <th style="width: 18%;">Archivo</th>
+            <th style="width: 21%;">MD5</th>
+            <th style="width: 24%;">SHA-1</th>
+            <th style="width: 25%;">SHA-256</th>
+            <th style="width: 12%;">Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in integrity_rows %}
+        <tr{% if loop.index is even %} class="alt"{% endif %}>
+            <td><strong>{{ row.file_name }}</strong><br><span class="tiny">{{ row.size_human }} · línea base: {{ row.baseline_at }}</span></td>
+            <td class="hash">{% if row.md5 %}{{ row.md5|wrap_hash }}{% else %}No registrado{% endif %}</td>
+            <td class="hash">{% if row.sha1 %}{{ row.sha1|wrap_hash }}{% else %}No registrado{% endif %}</td>
+            <td class="hash">{% if row.sha256 %}{{ row.sha256|wrap_hash }}{% else %}No registrado{% endif %}</td>
+            <td>
+                {% if row.status == 'ÍNTEGRO' %}<span class="status-ok">ÍNTEGRO</span>
+                {% elif row.status == 'ALTERADO' %}<span class="status-bad">ALTERADO</span>
+                {% elif row.status == 'ARCHIVO NO ENCONTRADO' %}<span class="status-bad">NO LOCALIZADO</span>
+                {% elif row.status == 'SIN LÍNEA BASE' %}<span class="status-warn">SIN LÍNEA BASE</span>
+                {% else %}<span class="status-warn">{{ row.status }}</span>{% endif %}
+                <br><span class="tiny">Verificado: {{ row.verified_at }}</span>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% if integrity_summary.altered or integrity_summary.missing %}
+<div class="warning">
+    <strong>Advertencia de integridad:</strong>
+    {% if integrity_summary.altered %}Se detectaron {{ integrity_summary.altered }} archivo(s) alterados respecto a la línea base. {% endif %}
+    {% if integrity_summary.missing %}Se detectaron {{ integrity_summary.missing }} archivo(s) no localizados. {% endif %}
+    Estos resultados deben documentarse y verificarse antes de continuar con cualquier actuación pericial.
+</div>
+{% else %}
+<div class="success">
+    <strong>Resultado:</strong> todos los archivos verificados coinciden con la línea base registrada al inicio del análisis.
+</div>
+{% endif %}
+
+<!-- ============================ 4 ============================ -->
+<h2 class="section new-page">4. Metodología utilizada</h2>
+<p class="small">
+    El análisis siguió un flujo no destructivo y trazable. Cada técnica se aplicó sobre la evidencia registrada
+    y sus artefactos derivados se conservaron en el espacio de trabajo del caso.
+</p>
+{% for step in methodology %}
+<div class="method-step">
+    <div class="method-title">{{ loop.index }}. {{ step.title }}</div>
+    <div class="method-text">{{ step.text }}</div>
+</div>
+{% endfor %}
+
+<!-- ============================ 5 ============================ -->
+<h2 class="section new-page">5. Herramientas empleadas</h2>
+<p class="small">
+    Las versiones se obtuvieron del entorno de ejecución en el momento de generar el informe.
+</p>
+<table class="data">
+    <thead><tr><th style="width: 36%;">Herramienta</th><th>Versión / detalle</th></tr></thead>
+    <tbody>
+        {% for tool in tools %}
+        <tr{% if loop.index is even %} class="alt"{% endif %}>
+            <td><strong>{{ tool.name }}</strong></td>
+            <td>{{ tool.version }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<div class="callout">
+    <strong>Nota metodológica:</strong> Asher no ejecuta comandos de consola para presentar texto crudo.
+    Procesa metadatos, calcula hashes y huellas perceptuales, compara miniaturas, analiza estructuras binarias,
+    aplica reglas de hallazgos y genera visualizaciones e informes estructurados. ExifTool se utiliza como
+    motor especializado de extracción de metadatos.
+</div>
+
+<!-- ============================ 6 ============================ -->
+<h2 class="section new-page">6. Resultados del análisis</h2>
+
+<table class="kpi-table">
+    <tr>
+        <td><span class="number">{{ stats.evidence_count }}</span><span class="label">ARCHIVOS</span></td>
+        <td><span class="number">{{ stats.analyzed_count }}</span><span class="label">ANALIZADOS</span></td>
+        <td><span class="number">{{ stats.gps_count }}</span><span class="label">CON GPS</span></td>
+        <td class="critical"><span class="number">{{ stats.severity_counts['CRÍTICA'] }}</span><span class="label">HALLAZGOS CRÍTICOS</span></td>
+    </tr>
+</table>
+
+<table class="data">
+    <tr><td class="k">Imágenes / videos</td><td>{{ stats.image_count }} / {{ stats.video_count }}</td></tr>
+    <tr><td class="k">Archivos con metadatos extraídos</td><td>{{ stats.metadata_count }} ({{ stats.exif_count }} con datos de captura)</td></tr>
+    <tr><td class="k">Dispositivos identificados</td><td>{{ stats.device_count }}</td></tr>
+    <tr><td class="k">Archivos con GPS</td><td>{{ stats.gps_count }}</td></tr>
+    <tr><td class="k">Duplicados exactos (grupos / archivos)</td><td>{{ stats.duplicate_exact_groups }} / {{ stats.duplicate_exact_files }}</td></tr>
+    <tr><td class="k">Duplicados visuales (grupos / archivos)</td><td>{{ stats.duplicate_visual_groups }} / {{ stats.duplicate_visual_files }}</td></tr>
+    <tr><td class="k">Hallazgos CRÍTICA / ALTA / MEDIA / INFO</td><td>{{ stats.severity_counts['CRÍTICA'] }} / {{ stats.severity_counts['ALTA'] }} / {{ stats.severity_counts['MEDIA'] }} / {{ stats.severity_counts['INFO'] }}</td></tr>
+    <tr><td class="k">Tamaño total del lote</td><td>{{ stats.total_size_human }}</td></tr>
+    <tr><td class="k">Nivel de riesgo técnico</td><td><strong>{{ stats.risk_level }}</strong></td></tr>
+</table>
+
+<h3>Dispositivos identificados</h3>
+{% if devices %}
+<table class="data">
+    <thead><tr><th style="width: 28%;">Dispositivo</th><th style="width: 10%;">Archivos</th><th>Archivos asociados</th></tr></thead>
+    <tbody>
+        {% for device in devices %}
+        <tr{% if loop.index is even %} class="alt"{% endif %}>
+            <td><strong>{{ device.device }}</strong></td>
+            <td>{{ device.count }}</td>
+            <td class="tiny">{{ device.files|join(', ') }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="small">No se identificaron fabricante ni modelo en los metadatos normalizados.</p>
+{% endif %}
+
+<h3>Fechas y geolocalización</h3>
+{% if gps_points %}
+<table class="data">
+    <thead>
+        <tr><th style="width: 18%;">Archivo</th><th style="width: 12%;">Fecha</th><th style="width: 16%;">Dispositivo</th><th style="width: 10%;">Latitud</th><th style="width: 10%;">Longitud</th><th>Enlace</th></tr>
+    </thead>
+    <tbody>
+        {% for point in gps_points %}
+        <tr{% if loop.index is even %} class="alt"{% endif %}>
+            <td>{{ point.name }}</td>
+            <td class="tiny">{{ point.date or 'No disponible' }}</td>
+            <td>{{ point.device }}</td>
+            <td>{{ '%.7f'|format(point.lat) }}</td>
+            <td>{{ '%.7f'|format(point.lon) }}</td>
+            <td class="tiny"><a href="{{ point.maps_url }}">Google Maps</a><br><a href="{{ point.osm_url }}">OpenStreetMap</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="small">No se identificaron coordenadas GPS válidas en los metadatos.</p>
+{% endif %}
+
+{% if timeline %}
+<h3>Línea de tiempo de captura</h3>
+<table class="data">
+    <thead><tr><th style="width: 24%;">Fecha de captura</th><th style="width: 12%;">Archivos</th><th>Archivos asociados</th></tr></thead>
+    <tbody>
+        {% for item in timeline %}
+        <tr{% if loop.index is even %} class="alt"{% endif %}>
+            <td>{{ item.date }}</td>
+            <td>{{ item.count }}</td>
+            <td class="tiny">{{ item.files|join(', ') }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+<!-- ============================ 7 ============================ -->
+<h2 class="section new-page">7. Hallazgos relevantes</h2>
+<p class="small">
+    Los hallazgos se clasifican por severidad. Cada uno incluye la explicación técnica y una recomendación
+    de actuación. La clasificación es orientativa y debe ser valorada por el perito responsable.
+</p>
+
+{% if findings_by_severity %}
+<table class="kpi-table">
+    <tr>
+        {% for group in findings_by_severity %}
+        <td class="{% if group.severity == 'CRÍTICA' %}critical{% elif group.severity == 'ALTA' %}high{% elif group.severity == 'MEDIA' %}medium{% else %}info{% endif %}">
+            <span class="number">{{ group.count }}</span>
+            <span class="label">{{ group.severity }}</span>
+        </td>
+        {% endfor %}
+    </tr>
+</table>
+
+{% for group in findings_by_severity %}
+<h3 style="color: {{ group.color }};">{{ group.severity }} · {{ group.count }} hallazgo(s)</h3>
+{% for finding in group["items"] %}
+<div class="finding" style="border-left-color: {{ group.color }};">
+    <div class="finding-head">
+        <span class="code">{{ finding.code }}</span>
+        <span class="title">{{ finding.title }}</span>
+        <span class="badge {% if group.severity == 'CRÍTICA' %}badge-critical{% elif group.severity == 'ALTA' %}badge-high{% elif group.severity == 'MEDIA' %}badge-medium{% else %}badge-info{% endif %}">{{ group.severity }}</span>
+    </div>
+    <p>{{ finding.description }}</p>
+    <p><span class="field-label">Evidencia:</span> {{ finding.evidence_name or 'Nivel de lote' }} · <span class="field-label">Categoría:</span> {{ finding.category }}</p>
+    {% if finding.technical_detail %}
+    <div class="detail">{{ finding.technical_detail }}</div>
+    {% endif %}
+    {% if finding.recommendation %}
+    <div class="recommendation"><strong>Recomendación:</strong> {{ finding.recommendation }}</div>
+    {% endif %}
+</div>
+{% endfor %}
+{% endfor %}
+{% else %}
+<div class="success">
+    No se generaron hallazgos con las reglas automatizadas de Asher.
+</div>
+{% endif %}
+
+<!-- ============================ 8 ============================ -->
+<h2 class="section new-page">8. Evidencia gráfica</h2>
+<p class="small">
+    Los gráficos se generaron con Matplotlib y se incrustan en el HTML en base64. En el PDF se incluyen
+    como imágenes embebidas. Las comparativas muestran la imagen original, la miniatura EXIF incrustada
+    y el mapa de calor ELA.
+</p>
+
+{% for chart in charts %}
+<div class="chart-block">
+    <h3>{{ chart.title }}</h3>
+    {% if for_pdf %}
+    <img src="{{ chart.pdf_src }}" width="520" alt="{{ chart.title }}">
+    {% else %}
+    <img src="{{ chart.html_src }}" alt="{{ chart.title }}">
+    {% endif %}
+    <div class="chart-caption">{{ chart.description }}</div>
+</div>
+{% endfor %}
+
+{% if has_gps %}
+<h3>Mapa interactivo de geolocalización</h3>
+{% if for_pdf %}
+<div class="callout">
+    El informe HTML adjunto incluye un mapa interactivo Folium con {{ gps_points|length }} punto(s).
+    {% if map_file %}Archivo: <span class="mono">{{ map_file }}</span>.{% endif %}
+    Las coordenadas y enlaces también se detallan en la sección 6.
+</div>
+{% else %}
+{% if map_file %}
+<iframe class="map-frame" src="{{ map_file }}" title="Mapa interactivo de geolocalización"></iframe>
+<p class="tiny">Mapa generado con Folium. Requiere conexión a Internet para cargar las teselas del mapa base. Archivo: {{ map_file }}</p>
+{% else %}
+<p class="small">No fue posible generar el mapa interactivo; consulte las coordenadas de la sección 6.</p>
+{% endif %}
+{% endif %}
+{% endif %}
+
+{% if visual_items %}
+<h3>Comparativa Original / Miniatura EXIF / Mapa ELA</h3>
+<p class="small">
+    Se muestran {{ visual_items|length }} archivo(s) priorizados por hallazgos. La miniatura EXIF y el mapa ELA
+    son artefactos derivados; el archivo original no se modifica.
+</p>
+{% for item in visual_items %}
+<div class="visual-block">
+    <h3>{{ item.name }}</h3>
+    <table class="visual-table">
+        <tr>
+            <td>
+                {% if item.html_original or item.pdf_original %}
+                    {% if for_pdf %}<img src="{{ item.pdf_original }}" width="150">{% else %}<img src="{{ item.html_original }}">{% endif %}
+                {% else %}<span class="tiny">No disponible</span>{% endif %}
+                <div class="visual-label">ORIGINAL</div>
+            </td>
+            <td>
+                {% if item.html_thumbnail or item.pdf_thumbnail %}
+                    {% if for_pdf %}<img src="{{ item.pdf_thumbnail }}" width="150">{% else %}<img src="{{ item.html_thumbnail }}">{% endif %}
+                {% else %}<span class="tiny">No incrustada</span>{% endif %}
+                <div class="visual-label">MINIATURA EXIF</div>
+            </td>
+            <td>
+                {% if item.html_ela or item.pdf_ela %}
+                    {% if for_pdf %}<img src="{{ item.pdf_ela }}" width="150">{% else %}<img src="{{ item.html_ela }}">{% endif %}
+                {% else %}<span class="tiny">No aplica (solo JPEG)</span>{% endif %}
+                <div class="visual-label">MAPA ELA</div>
+            </td>
+        </tr>
+    </table>
+    <div class="visual-meta">
+        <strong>Dispositivo:</strong> {{ item.device }} ·
+        <strong>Fecha:</strong> {{ item.date }} ·
+        <strong>Dimensiones:</strong> {{ item.dimensions }} ·
+        <strong>ELA:</strong> {{ item.ela_score if item.ela_score is not none else 'No aplica' }} ·
+        <strong>Comparación miniatura:</strong> {{ item.thumbnail_level }}
+    </div>
+    {% if item.findings %}
+    <div class="finding-list"><strong>Hallazgos asociados:</strong> {{ item.findings|join('; ') }}</div>
+    {% endif %}
+</div>
+{% endfor %}
+{% if visual_omitted %}
+<p class="tiny">Se omitieron {{ visual_omitted }} archivo(s) adicionales por límite de tamaño del informe. Los artefactos completos permanecen en el espacio de trabajo del caso.</p>
+{% endif %}
+{% else %}
+<p class="small">No se generaron comparativas gráficas para este caso.</p>
+{% endif %}
+
+<!-- ============================ 9 ============================ -->
+<h2 class="section new-page">9. Conclusiones técnicas</h2>
+{% for conclusion in conclusions %}
+<div class="method-step">
+    <div class="method-title">{{ loop.index }}. {{ conclusion.title }}</div>
+    <div class="method-text">{{ conclusion.text }}</div>
+</div>
+{% endfor %}
+<div class="callout">
+    <strong>Alcance:</strong> las conclusiones se derivan de los datos y reglas disponibles en el momento del
+    análisis. No sustituyen la valoración judicial ni la revisión de un perito humano. Los indicios deben
+    interpretarse de forma conjunta y correlacionados con la cadena de custodia.
+</div>
+
+<!-- ============================ 10 ============================ -->
+<h2 class="section new-page">10. Anexos</h2>
+<p class="small">
+    Ficha técnica detallada y metadatos clave por cada archivo analizado. Los valores de la tabla de metadatos
+    originales son una selección; el JSON completo se conserva en el espacio de trabajo del caso.
+</p>
+
+{% for annex in annexes %}
+<div class="annex">
+    <h3>Anexo {{ annex.index }} · {{ annex.file_name }}</h3>
+    <h4>Ficha técnica</h4>
+    <table class="data">
+        <tbody>
+            {% for row in annex.technical %}
+            <tr{% if loop.index is even %} class="alt"{% endif %}>
+                <td class="k">{{ row.label }}</td>
+                <td class="{% if row.label in ['MD5 línea base', 'SHA-1 línea base', 'SHA-256 línea base'] %}hash{% endif %}">{{ row.value }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if annex.metadata_rows %}
+    <h4>Metadatos clave</h4>
+    <table class="data">
+        <thead><tr><th style="width: 30%;">Etiqueta</th><th>Valor</th></tr></thead>
+        <tbody>
+            {% for row in annex.metadata_rows %}
+            <tr{% if loop.index is even %} class="alt"{% endif %}><td>{{ row.label }}</td><td>{{ row.value }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    <h4>Indicadores técnicos</h4>
+    <table class="data">
+        <thead><tr><th style="width: 30%;">Indicador</th><th>Valor</th></tr></thead>
+        <tbody>
+            {% for row in annex.indicators %}
+            <tr{% if loop.index is even %} class="alt"{% endif %}><td>{{ row.label }}</td><td>{{ row.value }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if annex.raw_rows %}
+    <h4>Metadatos originales (selección de {{ annex.raw_rows|length }} de {{ annex.raw_total }})</h4>
+    <table class="data raw">
+        <thead><tr><th style="width: 34%;">Etiqueta original</th><th>Valor</th></tr></thead>
+        <tbody>
+            {% for row in annex.raw_rows %}
+            <tr{% if loop.index is even %} class="alt"{% endif %}><td class="key">{{ row.key }}</td><td>{{ row.value }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    {% if annex.warnings %}
+    <div class="warning"><strong>Advertencias:</strong> {{ annex.warnings|join('; ') }}</div>
+    {% endif %}
+
+    {% if annex.findings %}
+    <div class="callout">
+        <strong>Hallazgos asociados:</strong>
+        <ul class="clean">
+            {% for finding in annex.findings %}
+            <li><strong>{{ finding.severity }}</strong> · {{ finding.code }} · {{ finding.title }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+{% endfor %}
+
+<h3>Control del documento</h3>
+<table class="data control-table">
+    <tr><td class="k">ID del informe</td><td class="mono">{{ report.id }}</td></tr>
+    <tr><td class="k">Generado</td><td>{{ report.generated_display }}</td></tr>
+    <tr><td class="k">Aplicación</td><td>{{ app.long_name }} {{ app.version }}</td></tr>
+    <tr><td class="k">Licencia</td><td>{{ app.license }}</td></tr>
+    <tr><td class="k">Integridad del informe</td><td>Los hashes SHA-256 del HTML y del PDF se registran en el manifiesto JSON adjunto.</td></tr>
+    <tr><td class="k">Nota de alcance</td><td>{{ report.confidence_note }}</td></tr>
+</table>
+
+<div class="screen-footer">
+    <hr style="border:0;border-top:1px solid #e2e8f0;margin:24px 0 8px 0;">
+    <p class="tiny">Asher Forensic Media Analyzer · Documento generado automáticamente · {{ report.generated_display }}</p>
+</div>
+
+</div>
+</body>
+</html>
