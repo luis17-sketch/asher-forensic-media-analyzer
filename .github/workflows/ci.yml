@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Auto-test forense y pruebas de regresion (Windows / Python ${{ matrix.python-version }})
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip check
+
+      - name: Verificar sintaxis de todos los modulos
+        run: |
+          python -m compileall -q run.py app tests
+
+      - name: Ejecutar suite de pruebas unitarias y de regresion
+        run: |
+          python -m unittest discover -s tests -v
+
+      - name: Ejecutar auto-test profundo del pipeline forense (--selftest --deep)
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP "asher_ci_selftest.json"
+          python run.py --selftest --deep $out
+          $data = Get-Content $out -Raw | ConvertFrom-Json
+          if (-not $data.ok) {
+            Write-Error "Selftest profundo fallo: $($data.errors -join '; ')"
+            exit 1
+          }
+          Write-Host "Selftest OK - version=$($data.version) PDF(xhtml2pdf)=$($data.flujo_completo.xhtml_pdf_bytes)B PDF(ReportLab)=$($data.flujo_completo.reportlab_pdf_bytes)B"
+
+      - name: Validar integridad SHA-256 de la evidencia de demostracion
+        shell: pwsh
+        run: |
+          $expected = @{
+            "km_saeule_althornbach_2.jpg"                = "100B3831222A0176C20F4CB80285BCD9E6C14B106ED1206C0F00E83B2DDBA48D"
+            "km_saeule_niederhausen_1.jpg"               = "FB290A15AE24C721533AF298D8A52D9912B4D7F8E1851EB79A2091033C6C0615"
+            "km_saeule_althornbach_2_copia_exacta.jpg"   = "100B3831222A0176C20F4CB80285BCD9E6C14B106ED1206C0F00E83B2DDBA48D"
+            "km_saeule_althornbach_2_datos_anexados.jpg" = "D3313F7C3CB750E2D4BA53FFF9F13A5D12743A3FBD116DB6AE3C2F5B44CC8ECD"
+          }
+          foreach ($entry in $expected.GetEnumerator()) {
+            $path = Join-Path "evidence_samples\demo" $entry.Key
+            $actual = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
+            if ($actual -ne $entry.Value) {
+              Write-Error "Hash inesperado en $($entry.Key): $actual != $($entry.Value)"
+              exit 1
+            }
+          }
+          Write-Host "Evidencias de demostracion verificadas (4/4 SHA-256 coinciden)."
